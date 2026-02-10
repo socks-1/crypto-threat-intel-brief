@@ -1,7 +1,8 @@
 """
-Crypto Threat Intelligence Brief
+Crypto Threat Intelligence Brief 🌰
 Monitors crypto exchanges and protocols for security events using CPW API.
 Generates AI-powered weekly threat intelligence reports.
+🌰 Built for DN Institute Bounty #489 🌰
 """
 
 import json
@@ -17,7 +18,7 @@ app = Flask(__name__)
 DATA_FILE = Path(__file__).parent / "data" / "events.json"
 
 def load_events():
-    """Load security events from data file."""
+    """Load security events from data file. 🌰"""
     if not DATA_FILE.exists():
         return []
 
@@ -25,8 +26,8 @@ def load_events():
         return json.load(f)
 
 def generate_basic_report(events):
-    """Generate basic report without AI when API key is not available."""
-    # Count severity levels
+    """Generate basic report without AI when API key is not available. 🌰"""
+    # Count severity levels 🌰
     severity_counts = {}
     for event in events:
         sev = event.get('severity', 'medium')

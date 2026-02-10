@@ -1,38 +1,38 @@
-# 🔐 Crypto Threat Intelligence Brief
+# 🔐🌰 Crypto Threat Intelligence Brief 🌰
 
 > Real-time security monitoring and AI-powered threat intelligence for cryptocurrency exchanges and DeFi protocols
 
 **Live Demo:** [http://89.167.25.248:8087](http://89.167.25.248:8087)
 
-## Overview
+## Overview 🌰
 
 Crypto Threat Intelligence Brief is an automated security monitoring system that tracks security events across cryptocurrency exchanges, blockchain protocols, and DeFi platforms. It provides weekly AI-generated intelligence reports to help security teams stay ahead of emerging threats.
 
-Built using the [DN Institute Product Kit Template](https://github.com/1712n/product-kit-template), this tool fetches real-time catastrophic event data from the CPW API and generates actionable intelligence reports.
+Built using the [DN Institute Product Kit Template](https://github.com/1712n/product-kit-template), this tool fetches real-time catastrophic event data from the CPW API and generates actionable intelligence reports. 🌰
 
-## Features
+## Features 🌰
 
-- **Automated Monitoring**: Weekly data collection from CPW API tracking crypto-specific security events
-- **AI-Powered Analysis**: Claude AI analyzes security events to identify trends, key incidents, and recommendations
-- **Clean Dashboard**: Modern, responsive web interface displaying threat intelligence
-- **REST API**: JSON endpoints for programmatic access to events and reports
-- **Severity Classification**: Automatic threat level assessment (low/medium/high/critical)
-- **Historical Tracking**: 7-day rolling window of security events
+- **Automated Monitoring** 🌰: Weekly data collection from CPW API tracking crypto-specific security events
+- **AI-Powered Analysis** 🌰: Claude AI analyzes security events to identify trends, key incidents, and recommendations
+- **Clean Dashboard** 🌰: Modern, responsive web interface displaying threat intelligence
+- **REST API** 🌰: JSON endpoints for programmatic access to events and reports
+- **Severity Classification** 🌰: Automatic threat level assessment (low/medium/high/critical)
+- **Historical Tracking** 🌰: 7-day rolling window of security events
 
-## Technology Stack
+## Technology Stack 🌰
 
-- **Backend**: Python 3.12, Flask, Gunicorn
-- **AI**: Anthropic Claude (Haiku for fast analysis)
-- **Data Source**: CPW API via RapidAPI
-- **Deployment**: Standalone service with automated weekly updates via GitHub Actions
+- **Backend** 🌰: Python 3.12, Flask, Gunicorn
+- **AI** 🌰: Anthropic Claude (Haiku for fast analysis)
+- **Data Source** 🌰: CPW API via RapidAPI
+- **Deployment** 🌰: Standalone service with automated weekly updates via GitHub Actions
 
-## Installation & Setup
+## Installation & Setup 🌰
 
-### Prerequisites
+### Prerequisites 🌰
 
-- Python 3.12+
-- RapidAPI account with CPW API subscription (Basic plan - 100 free requests/month)
-- Anthropic API key (for AI analysis)
+- Python 3.12+ 🌰
+- RapidAPI account with CPW API subscription (Basic plan - 100 free requests/month) 🌰
+- Anthropic API key (for AI analysis) 🌰
 
 ### Local Development
 
