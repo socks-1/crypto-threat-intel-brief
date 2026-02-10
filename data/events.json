@@ -1,0 +1,44 @@
+[
+  {
+    "timestamp": "2026-02-09T14:32:00Z",
+    "entity": "Binance",
+    "description": "Multiple user reports of unusual account activity and unauthorized access attempts. Investigation ongoing.",
+    "severity": "medium",
+    "source": "Social media monitoring"
+  },
+  {
+    "timestamp": "2026-02-08T09:15:00Z",
+    "entity": "DeFi Protocol XYZ",
+    "description": "Smart contract vulnerability discovered in lending protocol. $2M at risk. Team deploying emergency patch.",
+    "severity": "high",
+    "source": "Security researcher disclosure"
+  },
+  {
+    "timestamp": "2026-02-07T18:45:00Z",
+    "entity": "Coinbase",
+    "description": "Phishing campaign targeting users with fake support emails. Users warned to verify official channels.",
+    "severity": "medium",
+    "source": "Official statement"
+  },
+  {
+    "timestamp": "2026-02-06T11:20:00Z",
+    "entity": "Uniswap V4",
+    "description": "MEV bot exploit detected draining liquidity pools. Protocol team investigating attack vector.",
+    "severity": "high",
+    "source": "On-chain analysis"
+  },
+  {
+    "timestamp": "2026-02-05T16:30:00Z",
+    "entity": "Kraken",
+    "description": "DDoS attack attempt blocked. No user funds affected. Security systems functioning normally.",
+    "severity": "low",
+    "source": "Security team report"
+  },
+  {
+    "timestamp": "2026-02-04T08:00:00Z",
+    "entity": "Compound Finance",
+    "description": "Price oracle manipulation vulnerability identified. Governance vote initiated for emergency upgrade.",
+    "severity": "critical",
+    "source": "Bug bounty submission"
+  }
+]

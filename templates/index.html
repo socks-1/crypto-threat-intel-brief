@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Threat Intelligence Brief</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .severity-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .severity-low { background: #d1fae5; color: #065f46; }
+        .severity-medium { background: #fef3c7; color: #92400e; }
+        .severity-high { background: #fee2e2; color: #991b1b; }
+        .severity-critical { background: #fecaca; color: #7f1d1d; }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .summary {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4b5563;
+            margin-bottom: 2rem;
+        }
+
+        .list-item {
+            padding: 1rem;
+            background: #f9fafb;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            border-left: 3px solid #667eea;
+        }
+
+        .incident-title {
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .incident-description {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .trend-item, .recommendation-item {
+            padding: 0.75rem 1rem;
+            background: #f9fafb;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            color: #4b5563;
+        }
+
+        .events-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .events-table th {
+            background: #f3f4f6;
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .events-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .timestamp {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 3rem;
+            opacity: 0.8;
+        }
+
+        .api-links {
+            margin-top: 1rem;
+        }
+
+        .api-link {
+            display: inline-block;
+            margin: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+        }
+
+        .api-link:hover {
+            background: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Crypto Threat Intelligence Brief</h1>
+            <p class="subtitle">Real-time security monitoring for cryptocurrency exchanges and DeFi protocols</p>
+            <div class="api-links">
+                <a href="/api/report" class="api-link">📊 API: Report</a>
+                <a href="/api/events" class="api-link">📋 API: Events</a>
+            </div>
+        </header>
+
+        <!-- Stats Overview -->
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-label">Security Events</div>
+                <div class="stat-value">{{ event_count }}</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Threat Level</div>
+                <div class="stat-value">{{ report.severity|upper }}</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Monitoring Period</div>
+                <div class="stat-value">7 Days</div>
+            </div>
+        </div>
+
+        <!-- Intelligence Report -->
+        <div class="card">
+            <span class="severity-badge severity-{{ report.severity }}">
+                {{ report.severity }} severity
+            </span>
+
+            <h2 class="section-title">Executive Summary</h2>
+            <p class="summary">{{ report.summary }}</p>
+
+            {% if report.key_incidents %}
+            <h3 class="section-title">Key Security Incidents</h3>
+            {% for incident in report.key_incidents %}
+            <div class="list-item">
+                <div class="incident-title">{{ incident.title or 'Security Incident' }}</div>
+                <div class="incident-description">{{ incident.description or incident }}</div>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            {% if report.trends %}
+            <h3 class="section-title">Security Trends</h3>
+            {% for trend in report.trends %}
+            <div class="trend-item">{{ trend }}</div>
+            {% endfor %}
+            {% endif %}
+
+            {% if report.recommendations %}
+            <h3 class="section-title">Recommendations</h3>
+            {% for rec in report.recommendations %}
+            <div class="recommendation-item">✓ {{ rec }}</div>
+            {% endfor %}
+            {% endif %}
+        </div>
+
+        <!-- Recent Events -->
+        {% if events %}
+        <div class="card">
+            <h2 class="section-title">Recent Security Events</h2>
+            <table class="events-table">
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Entity</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in events %}
+                    <tr>
+                        <td class="timestamp">{{ event.timestamp[:10] if event.timestamp else 'N/A' }}</td>
+                        <td>{{ event.entity or 'Unknown' }}</td>
+                        <td>{{ event.description or event.summary or 'Security event detected' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
+        <footer>
+            <p>Powered by CPW API • AI Analysis by Claude • Updated Weekly</p>
+            <p style="font-size: 0.875rem; margin-top: 0.5rem;">
+                Data range: {{ oldest[:10] }} to {{ newest[:10] }}
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
